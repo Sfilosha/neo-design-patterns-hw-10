@@ -14,16 +14,17 @@ export class UpdateTaskCommand extends AbstractCommand {
   }
 
   execute(): void {
-    const current = this.taskList.updateTask(this.taskId, {});
-    if (current) {
-      this.oldTask = { ...current };
+    const previous = this.taskList.updateTask(this.taskId, {});
+    if (previous) {
+      this.oldTask = { ...previous };
       this.taskList.updateTask(this.taskId, this.updates);
     }
   }
 
   undo(): void {
     if (this.oldTask) {
-      this.taskList.updateTask(this.taskId, this.oldTask);
+      const { id, ...rest } = this.oldTask;
+      this.taskList.updateTask(this.taskId, rest);
     }
   }
 }

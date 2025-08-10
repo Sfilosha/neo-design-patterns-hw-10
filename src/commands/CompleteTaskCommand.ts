@@ -16,10 +16,10 @@ export class CompleteTaskCommand extends AbstractCommand {
   execute(): void {
     const task = this.taskList.completeTask(this.taskId);
     if (task) {
-      this.previousState = task.completed;
-      this.taskList.completeTask(this.taskId, this.completed);
-    }
+      this.previousState = !this.completed;
+      }
   }
+
 
   undo(): void {
     if (this.previousState !== undefined) {
